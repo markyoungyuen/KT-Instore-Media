@@ -15,7 +15,7 @@
   <!-- REPLACE: og:image must be an absolute URL once you know the live address, e.g.
        https://YOUR-USERNAME.github.io/YOUR-REPO/assets/img/product.jpg -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -154,13 +154,38 @@
       <div class="wrap">
         <p class="kicker">Real-world take</p>
         <h2 id="reviews-title">Reviews</h2>
-        <!-- Link only: the review stays on the creator's own post. To play a clip here,
-             get the creator's written permission and their video file first. -->
-        <a class="linkcard" href="https://www.lemon8-app.com/@mildmalaii/7213271662966489602?region=th" target="_blank" rel="noopener">
-          <span class="linkcard__thumb linkcard__thumb--mono" aria-hidden="true">M</span>
-          <span class="linkcard__text"><strong>Creator review by Mildmalaii</strong><span>Thai · opens on Lemon8</span></span>
-          <span class="linkcard__go" aria-hidden="true">↗</span>
-        </a>
+        <!-- REPLACE: slide 1 needs the creator's written permission and video file.
+             The star reviews are made-up samples: use real ones only with permission. -->
+        <div class="carousel" data-carousel>
+          <ul class="carousel__track" tabindex="0" aria-label="Reviews, swipe sideways for more">
+            <li class="slide video-slot">
+              <img src="https://inguskin.com/cdn/shop/files/Cleanser_Biome_Balance_06.jpg?v=1746684568&amp;width=400" width="400" height="225" alt="" loading="lazy">
+              <span class="tag">Video placeholder</span>
+              <span class="video-slot__play" aria-hidden="true">▶</span>
+              <div class="video-slot__foot">
+                <strong>Video review coming soon</strong>
+                <a href="https://www.lemon8-app.com/@mildmalaii/7213271662966489602?region=th" target="_blank" rel="noopener">See Mildmalaii's review on Lemon8 ↗</a>
+              </div>
+            </li>
+            <li class="slide quote">
+              <span class="tag">Sample review</span>
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★<span class="stars__off"></span></span></p>
+              <blockquote>“Gentle on my skin, and my face doesn't feel tight after rinsing.”</blockquote>
+              <p class="quote__who">Sample shopper · sensitive skin</p>
+            </li>
+            <li class="slide quote">
+              <span class="tag">Sample review</span>
+              <p class="stars" role="img" aria-label="4 out of 5 stars"><span aria-hidden="true">★★★★<span class="stars__off">★</span></span></p>
+              <blockquote>“Soft, light foam. I'd like it to lather a bit more.”</blockquote>
+              <p class="quote__who">Sample shopper · dry skin</p>
+            </li>
+          </ul>
+          <div class="carousel__nav" hidden>
+            <button class="carousel__btn" type="button" data-prev aria-label="Previous review">‹</button>
+            <p class="carousel__count" aria-live="polite"></p>
+            <button class="carousel__btn" type="button" data-next aria-label="Next review">›</button>
+          </div>
+        </div>
         <a class="link-arrow" href="https://inguskin.com/products/hydrating-gentle-cleanser-biome-balance" target="_blank" rel="noopener">Read reviews on inguskin.com</a>
       </div>
     </section>
@@ -225,7 +250,7 @@
     <div class="wrap">
       <!-- REPLACE: brand legal name / FDA or registration number if required -->
       <p>Demo mock-up. Product information and photo from inguskin.com; INGU is the owner of its brand and content.</p>
-      <p class="footer__powered">Powered by <strong>momenTouch</strong> · KOA-SHA · Design v5</p>
+      <p class="footer__powered">Powered by <strong>momenTouch</strong> · KOA-SHA · Design v6</p>
     </div>
   </footer>
 
@@ -236,6 +261,6 @@
 
   <p class="toast" data-toast role="status"></p>
 
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>

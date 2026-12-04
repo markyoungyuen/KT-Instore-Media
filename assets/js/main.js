@@ -119,4 +119,42 @@
       });
     }
   }
+
+  // Review carousel: swiping works without this; it adds arrows and a counter
+  var carousel = document.querySelector('[data-carousel]');
+  if (carousel) {
+    var track = carousel.querySelector('.carousel__track');
+    var slides = track.children;
+    var nav = carousel.querySelector('.carousel__nav');
+    var prev = nav.querySelector('[data-prev]');
+    var next = nav.querySelector('[data-next]');
+    var count = nav.querySelector('.carousel__count');
+    var current = function () {
+      var best = 0;
+      for (var i = 1; i < slides.length; i++) {
+        var d = Math.abs(slides[i].offsetLeft - track.scrollLeft);
+        if (d < Math.abs(slides[best].offsetLeft - track.scrollLeft)) best = i;
+      }
+      // At the far end the last slide counts, even if it cannot reach the left edge
+      if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) best = slides.length - 1;
+      return best;
+    };
+    var update = function () {
+      var i = current();
+      var text = (i + 1) + ' / ' + slides.length;
+      if (count.textContent !== text) count.textContent = text;
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    };
+    var go = function (step) {
+      var i = Math.max(0, Math.min(slides.length - 1, current() + step));
+      track.scrollTo({ left: slides[i].offsetLeft });
+    };
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    nav.hidden = false;
+    update();
+  }
 })();
