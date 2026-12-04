@@ -260,3 +260,25 @@ html:lang(th) :is(h2, h3, h4):lang(th) { letter-spacing: 0; line-height: 1.4; }
 html:lang(th) :is(.kicker, .eyebrow, .offer__tag, .tag, .facts span):lang(th) { letter-spacing: 0; text-transform: none; font-size: .85rem; }
 html:lang(th) .offer__big { letter-spacing: 0; line-height: 1.35; font-size: clamp(3.2rem, 17vw, 5.4rem); }
 html:lang(th) .quote blockquote { line-height: 1.7; }
+
+/* Language chooser (first screen after a scan or tap) */
+body.chooser { padding-bottom: 0; background: var(--deep); color: #fff; text-align: center; }
+.chooser__main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.chooser .hero__media { height: clamp(220px, 40vh, 340px); }
+.chooser h1 { margin: 22px 0 0; color: #fff; font-size: clamp(1.7rem, 7.4vw, 2.6rem); }
+.chooser__ask { margin: 22px 0 14px; color: var(--sky); font-weight: 600; }
+.chooser__ask span { display: block; }
+.chooser__options { display: grid; gap: 12px; max-width: 420px; margin: 0 auto; }
+.chooser__btn { min-height: 60px; background: #fff; color: var(--brand); font-size: 1.15rem; }
+.chooser__foot { margin: 22px 0 0; font-size: .78rem; color: #c9d6ff; }
+@media (min-width: 576px) and (max-width: 719px) { .chooser .hero__media { height: 420px; } }
+@media (min-width: 720px) { .chooser .hero__media { max-width: 560px; height: 300px; margin: 20px auto 0; } }
+/* Short phones: both language buttons must fit without scrolling */
+@media (max-width: 575px) and (max-height: 700px) {
+  .chooser .topbar { display: none; }
+  .chooser .hero__media { height: max(190px, 60vw); }
+  .chooser h1 { margin-top: 12px; }
+  .chooser__ask { margin: 12px 0 10px; }
+  .chooser__options { gap: 10px; }
+  .chooser__btn { min-height: 54px; }
+}
