@@ -1,6 +1,27 @@
 // Small progressive enhancements. The page works without JavaScript;
 // nothing here sends data anywhere.
 (function () {
+  // Messages follow the page language (<html lang>)
+  var thai = document.documentElement.lang === 'th';
+  var msg = thai ? {
+    copied: 'คัดลอกโค้ดแล้ว',
+    noCopy: 'คัดลอกไม่ได้ กรุณาแสดงโค้ดด้านบนที่จุดชำระเงิน',
+    showCode: 'แสดงโค้ดด้านบนที่จุดชำระเงิน',
+    linkCopied: 'คัดลอกลิงก์แล้ว',
+    noLink: 'คัดลอกลิงก์ไม่ได้'
+  } : {
+    copied: 'Code copied.',
+    noCopy: 'Copy not available. Show the code above at the checkout.',
+    showCode: 'Show the code above at the checkout.',
+    linkCopied: 'Link copied',
+    noLink: 'Could not copy the link'
+  };
+  // Switching language keeps the shopper at the same section
+  var langLink = document.querySelector('[data-lang]');
+  if (langLink) {
+    langLink.addEventListener('click', function () { langLink.hash = location.hash; });
+  }
+
   // Reveal coupon
   var reveal = document.querySelector('[data-reveal]');
   var coupon = document.getElementById('coupon');
@@ -22,13 +43,13 @@
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
       var text = copyBtn.getAttribute('data-copy');
-      var done = function () { if (status) status.textContent = 'Code copied.'; };
+      var done = function () { if (status) status.textContent = msg.copied; };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(done, function () {
-          if (status) status.textContent = 'Copy not available. Show the code above at the checkout.';
+          if (status) status.textContent = msg.noCopy;
         });
       } else if (status) {
-        status.textContent = 'Show the code above at the checkout.';
+        status.textContent = msg.showCode;
       }
     });
   }
@@ -51,8 +72,8 @@
         navigator.share(data).catch(function () {});
       } else {
         navigator.clipboard.writeText(data.url).then(
-          function () { say('Link copied'); },
-          function () { say('Could not copy the link'); });
+          function () { say(msg.linkCopied); },
+          function () { say(msg.noLink); });
       }
     });
   }

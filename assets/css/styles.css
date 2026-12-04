@@ -248,3 +248,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .video-slot img { height: 130%; top: -35%; }
 /* Wide phones and small tablets: taller hero so the photo still reaches both sides */
 @media (min-width: 576px) and (max-width: 719px) { .hero__media { height: 432px; } }
+
+/* Language switch */
+.topbar__actions { display: flex; align-items: center; gap: 10px; }
+.lang-btn { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); height: var(--tap); padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: .95rem; text-decoration: none; }
+
+/* Thai text: taller lines for vowels and tone marks, and no letter-spacing.
+   English names inside the Thai page are tagged lang="en" and keep English styling. */
+html:lang(th) body { font-family: -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Thonburi", "Noto Sans Thai", "Leelawadee UI", var(--font); line-height: 1.7; }
+html:lang(th) :is(h2, h3, h4):lang(th) { letter-spacing: 0; line-height: 1.4; }
+html:lang(th) :is(.kicker, .eyebrow, .offer__tag, .tag, .facts span):lang(th) { letter-spacing: 0; text-transform: none; font-size: .85rem; }
+html:lang(th) .offer__big { letter-spacing: 0; line-height: 1.35; font-size: clamp(3.2rem, 17vw, 5.4rem); }
+html:lang(th) .quote blockquote { line-height: 1.7; }
