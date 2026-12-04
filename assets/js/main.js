@@ -2,24 +2,47 @@
 // nothing here sends data anywhere.
 (function () {
   // Messages follow the page language (<html lang>)
-  var thai = document.documentElement.lang === 'th';
-  var msg = thai ? {
-    copied: 'คัดลอกโค้ดแล้ว',
-    noCopy: 'คัดลอกไม่ได้ กรุณาแสดงโค้ดด้านบนที่จุดชำระเงิน',
-    showCode: 'แสดงโค้ดด้านบนที่จุดชำระเงิน',
-    linkCopied: 'คัดลอกลิงก์แล้ว',
-    noLink: 'คัดลอกลิงก์ไม่ได้'
-  } : {
-    copied: 'Code copied.',
-    noCopy: 'Copy not available. Show the code above at the checkout.',
-    showCode: 'Show the code above at the checkout.',
-    linkCopied: 'Link copied',
-    noLink: 'Could not copy the link'
+  var lang = document.documentElement.lang;
+  var words = {
+    th: {
+      copied: 'คัดลอกโค้ดแล้ว',
+      noCopy: 'คัดลอกไม่ได้ กรุณาแสดงโค้ดด้านบนที่จุดชำระเงิน',
+      showCode: 'แสดงโค้ดด้านบนที่จุดชำระเงิน',
+      linkCopied: 'คัดลอกลิงก์แล้ว',
+      noLink: 'คัดลอกลิงก์ไม่ได้'
+    },
+    'zh-Hans': {
+      copied: '优惠码已复制。',
+      noCopy: '无法复制，请在收银台出示上方优惠码。',
+      showCode: '请在收银台出示上方优惠码。',
+      linkCopied: '链接已复制',
+      noLink: '无法复制链接'
+    },
+    en: {
+      copied: 'Code copied.',
+      noCopy: 'Copy not available. Show the code above at the checkout.',
+      showCode: 'Show the code above at the checkout.',
+      linkCopied: 'Link copied',
+      noLink: 'Could not copy the link'
+    }
   };
+  var msg = words[lang] || words.en;
   // Switching language keeps the shopper at the same section
-  var langLink = document.querySelector('[data-lang]');
-  if (langLink) {
-    langLink.addEventListener('click', function () { langLink.hash = location.hash; });
+  document.querySelectorAll('[data-lang]').forEach(function (link) {
+    link.addEventListener('click', function () { link.hash = location.hash; });
+  });
+  // The language menu opens without JS; this closes it on an outside tap or Escape
+  var langMenu = document.querySelector('[data-lang-menu]');
+  if (langMenu) {
+    document.addEventListener('click', function (e) {
+      if (!langMenu.contains(e.target)) langMenu.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && langMenu.open) {
+        langMenu.open = false;
+        langMenu.querySelector('summary').focus();
+      }
+    });
   }
 
   // Reveal coupon
