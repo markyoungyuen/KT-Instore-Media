@@ -232,3 +232,19 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .carousel__btn { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--accent); font-size: 1.6rem; line-height: 1; cursor: pointer; }
 .carousel__btn:disabled { color: #aab2c9; cursor: default; }
 .carousel__count { margin: 0; min-width: 3.5em; text-align: center; font-weight: 600; color: var(--brand); font-size: .9rem; }
+
+/* Centred product shots.
+   In the current photo the tube's centre sits 50.25% across and 59.3% down.
+   REPLACE: if you swap the photo, re-measure those two numbers. */
+.hero__media, .linkcard__thumb { position: relative; overflow: hidden; background: #dbecfc; }
+.hero__media img, .linkcard__thumb img, .video-slot img {
+  position: absolute; left: 50%; right: auto; bottom: auto; width: auto; max-width: none;
+  transform: translateX(-50.25%);
+}
+/* Tube centre lands halfway down; only empty backdrop is trimmed at the top */
+.hero__media img, .linkcard__thumb img { height: 95%; top: -6.3%; }
+.hero__media img { -webkit-mask-image: linear-gradient(#000 97.5%, transparent); mask-image: linear-gradient(#000 97.5%, transparent); }
+/* Blurred video placeholder: tube sits behind the play button */
+.video-slot img { height: 130%; top: -35%; }
+/* Wide phones and small tablets: taller hero so the photo still reaches both sides */
+@media (min-width: 576px) and (max-width: 719px) { .hero__media { height: 432px; } }
