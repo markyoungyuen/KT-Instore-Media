@@ -33,28 +33,90 @@
     });
   }
 
-  // Share (native share sheet on phones, copy link elsewhere)
+  // Share (native share sheet on phones, copy link elsewhere).
+  // The button stays hidden unless one of the two actually works.
   var shareBtn = document.querySelector('[data-share]');
-  if (shareBtn) {
+  var toast = document.querySelector('[data-toast]');
+  var canCopy = !!(navigator.clipboard && window.isSecureContext);
+  function say(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    setTimeout(function () { toast.textContent = ''; }, 2500);
+  }
+  if (shareBtn && (navigator.share || canCopy)) {
+    shareBtn.hidden = false;
     shareBtn.addEventListener('click', function () {
       var data = { title: document.title, url: location.href.split('#')[0] };
       if (navigator.share) {
         navigator.share(data).catch(function () {});
-      } else if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(data.url).then(function () {
-          shareBtn.setAttribute('aria-label', 'Link copied');
-          setTimeout(function () { shareBtn.setAttribute('aria-label', 'Share this page'); }, 2000);
-        });
+      } else {
+        navigator.clipboard.writeText(data.url).then(
+          function () { say('Link copied'); },
+          function () { say('Could not copy the link'); });
       }
     });
   }
 
-  // Hide the sticky offer button once the offer section is visible
+  // Open the matching dropdown for jump taps and direct links (#how-to)
+  function openTarget(hash) {
+    var target = hash.length > 1 && document.getElementById(hash.slice(1));
+    if (target && target.tagName === 'DETAILS') {
+      target.open = true;
+      return target;
+    }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function () { openTarget(link.getAttribute('href')); });
+  });
+  function openFromAddress() {
+    var target = openTarget(location.hash);
+    if (target) target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openFromAddress);
+  openFromAddress();
+
+  // Hide the pinned button while the top button or the offer is on screen
   var sticky = document.querySelector('[data-sticky]');
-  var offer = document.getElementById('offer');
-  if (sticky && offer && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      sticky.classList.toggle('is-hidden', entries[0].isIntersecting);
-    }, { threshold: 0.15 }).observe(offer);
+  var watched = [document.querySelector('.hero .btn'), document.getElementById('offer')].filter(Boolean);
+  if (sticky && watched.length && 'IntersectionObserver' in window) {
+    var onScreen = new Set();
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.15) onScreen.add(e.target);
+        else onScreen.delete(e.target);
+      });
+      sticky.classList.toggle('is-hidden', onScreen.size > 0);
+    }, { threshold: [0, 0.15] });
+    watched.forEach(function (el) { observer.observe(el); });
+  }
+
+  // Highlight the jump link for the part of the page being read
+  if ('IntersectionObserver' in window) {
+    var jumps = {};
+    document.querySelectorAll('.jump a').forEach(function (a) { jumps[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(jumps).forEach(function (id) { jumps[id].removeAttribute('aria-current'); });
+        var link = jumps[e.target.id];
+        if (!link) return;
+        link.setAttribute('aria-current', 'true');
+        var bar = link.parentNode;
+        bar.scrollLeft = link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2;
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+    // Gentle fade-up as blocks arrive. Content is only hidden once JS is running.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var rise = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); rise.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.accordion > details, .linkcard, .offer__card, .channels li').forEach(function (el) {
+        if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('rise'); rise.observe(el); }
+      });
+    }
   }
 })();
