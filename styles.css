@@ -199,3 +199,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Clean hero: no arch, glows or overlapping panel */
+.hero { padding: 0 0 32px; background: linear-gradient(180deg, #0f1c55, var(--deep)); }
+.hero__media { width: auto; margin: 0 -18px; height: min(340px, 62vh); border-radius: 0; box-shadow: none; }
+.jump { margin-top: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
+.btn--primary { background: var(--accent); box-shadow: none; }
+.sticky-cta { box-shadow: none; border-top: 1px solid var(--line); }
+.hero .btn--primary { background: #fff; box-shadow: none; }
+@media (min-width: 720px) {
+  .hero { padding: 48px 0 56px; }
+  .hero__media { width: 100%; margin: 0; height: min(500px, 70vh); border-radius: 20px; }
+}
