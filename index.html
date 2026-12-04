@@ -7,7 +7,7 @@
   <title>Hydrating Gentle Cleanser (demo) | INGU Skin</title>
   <meta name="robots" content="noindex">
   <meta name="description" content="Demo mock-up: product details, key ingredients and sizes for a gentle hydrating face cleanser.">
-  <meta name="theme-color" content="#14275a">
+  <meta name="theme-color" content="#0a1440">
   <!-- Share preview (used when the link is pasted into LINE, Facebook, etc.) -->
   <meta property="og:title" content="Hydrating Gentle Cleanser (demo)">
   <meta property="og:description" content="Demo mock-up of a tap-to-learn product page.">
@@ -21,13 +21,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- DEMO NOTICE: delete this whole <div> once real content is in place -->
-  <div class="demo-banner" role="note">Demo mock-up, not an official INGU page. The offer is a sample.</div>
+  <div class="demo-banner" role="note">Demo · Not official INGU · Sample offer</div>
 
   <header class="topbar">
     <div class="wrap topbar__inner">
       <!-- REPLACE: brand logo (swap the text for <img src="assets/img/logo.svg" alt="Brand Name">) -->
       <span class="brand-mark">INGU Skin</span>
-      <button class="icon-btn" type="button" data-share aria-label="Share this page">
+      <button class="icon-btn" type="button" data-share aria-label="Share this page" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
       </button>
     </div>
@@ -41,17 +41,22 @@
           <!-- REPLACE: product photo. Keep width/height to avoid layout shift. -->
           <!-- Loaded from inguskin.com. For real use, get the brand's permission and save a copy in assets/img/. -->
           <img src="https://inguskin.com/cdn/shop/files/Screenshot2568-05-08at11.37.20.png?v=1782271984" width="550" height="526" alt="INGU Hydrating Gentle Cleanser +Biome Balance tube">
+          <span class="bubble bubble--1" aria-hidden="true"></span>
+          <span class="bubble bubble--2" aria-hidden="true"></span>
+          <span class="bubble bubble--3" aria-hidden="true"></span>
+          <span class="chip chip--a"><b>0.5%</b> Pentavitin®</span>
+          <span class="chip chip--b"><b>0.5%</b> Prebiotic complex</span>
         </figure>
         <div class="hero__body">
           <p class="eyebrow">Essential Series · Face cleanser</p>
           <h1 id="product-name">Hydrating Gentle Cleanser <span class="h1-sub">+Biome Balance</span></h1>
-          <p class="lede">A gentle amino-acid cleanser designed with sensitive skin in mind. It lifts away dirt and oil while helping skin stay hydrated and balanced.</p>
+          <p class="price"><span class="price__now">฿390</span> <span class="price__note">100 ml · from ฿250</span></p>
           <ul class="facts" aria-label="Quick facts">
             <li><strong>Clear gel</strong><span>Texture</span></li>
             <li><strong>Low foam</strong><span>Feel</span></li>
             <li><strong>Sensitive</strong><span>Made for</span></li>
           </ul>
-          <p class="price"><span class="price__now">฿390</span> <span class="price__note">100 ml · from ฿250</span></p>
+          <p class="lede">A gentle amino-acid cleanser designed with sensitive skin in mind. It lifts away dirt and oil while helping skin stay hydrated and balanced.</p>
           <a class="btn btn--primary btn--block" href="#offer">See in-store offer</a>
         </div>
       </div>
@@ -73,10 +78,11 @@
     <!-- ============ PRODUCT INFO ============ -->
     <section id="info" class="section section--tint" aria-labelledby="info-title">
       <div class="wrap">
+        <p class="kicker">Inside the tube</p>
         <h2 id="info-title">Product details</h2>
         <div class="accordion">
           <details open>
-            <summary>Benefits</summary>
+            <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></span><span class="sum-text">Benefits</span></summary>
             <ul class="ticks">
               <li>Skin balance builder: supports the skin's microbiome</li>
               <li>Deep pore cleansing: removes dirt and oil</li>
@@ -85,7 +91,7 @@
             </ul>
           </details>
           <details id="how-to">
-            <summary>How to use</summary>
+            <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></span><span class="sum-text">How to use</span></summary>
             <div class="dd-body">
               <p class="small muted">Sample steps, to be confirmed by the brand.</p>
               <!-- REPLACE: the product page has no how-to section; these are generic sample steps -->
@@ -97,45 +103,45 @@
             </div>
           </details>
           <details>
-            <summary>Sizes &amp; prices</summary>
-            <ul class="plain">
-              <li>30 ml: ฿250</li>
-              <li>100 ml: ฿390</li>
-              <li>250 ml: ฿790</li>
+            <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v4l2 3v11H7V10l2-3zM7 14h10"/></svg></span><span class="sum-text">Sizes &amp; prices</span></summary>
+            <ul class="sizes">
+              <li><span>30 ml</span><strong>฿250</strong></li>
+              <li class="is-featured"><span>100 ml</span><strong>฿390</strong></li>
+              <li><span>250 ml</span><strong>฿790</strong></li>
             </ul>
           </details>
           <details>
-            <summary>Texture</summary>
+            <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="17" cy="8" r="3"/><circle cx="17" cy="18" r="1.5"/></svg></span><span class="sum-text">Texture</span></summary>
             <p>Clear gel with a soft, light foam. Skin doesn't feel dry or tight after rinsing.</p>
           </details>
           <details id="ingredients">
-            <summary>Ingredients</summary>
+            <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 5c0 9-5 15-13 14M5 20c3-5 6-8 10-10"/></svg></span><span class="sum-text">Ingredients</span></summary>
             <div class="dd-body">
               <h3>Key ingredients</h3>
               <ul class="cards">
           <li class="card">
-            <span class="card__dot card__dot--green" aria-hidden="true"></span>
+            <span class="pct" aria-hidden="true">TH</span>
             <h4>Jasmine rice extract</h4>
             <p>A Thai local ingredient that helps add and hold in moisture while you cleanse.</p>
           </li>
           <li class="card">
-            <span class="card__dot card__dot--blue" aria-hidden="true"></span>
-            <h4>Pentavitin® 0.5%</h4>
+            <span class="pct">0.5%</span>
+            <h4>Pentavitin®</h4>
             <p>Hydrates dry skin and helps it feel soft and smooth for up to 72 hours.</p>
           </li>
           <li class="card">
-            <span class="card__dot card__dot--pink" aria-hidden="true"></span>
-            <h4>Prebiotic complex 0.5%</h4>
+            <span class="pct">0.5%</span>
+            <h4>Prebiotic complex</h4>
             <p>Helps soothe, hydrate and support the skin barrier.</p>
           </li>
           <li class="card">
-            <span class="card__dot card__dot--blue" aria-hidden="true"></span>
-            <h4>Marine hyaluronic acid 0.5%</h4>
+            <span class="pct">0.5%</span>
+            <h4>Marine hyaluronic acid</h4>
             <p>Red algae extract combined with hyaluronic acid to replenish moisture.</p>
           </li>
           <li class="card">
-            <span class="card__dot card__dot--green" aria-hidden="true"></span>
-            <h4>Mild surfactant blend 42%</h4>
+            <span class="pct">42%</span>
+            <h4>Mild surfactant blend</h4>
             <p>Cleans thoroughly but gently, without disturbing the skin barrier.</p>
           </li>
         </ul>
@@ -151,17 +157,14 @@
     <!-- REPLACE: add real reviews only with the brand's and reviewers' permission. -->
     <section id="reviews" class="section" aria-labelledby="reviews-title">
       <div class="wrap">
+        <p class="kicker">Real-world take</p>
         <h2 id="reviews-title">Reviews</h2>
         <!-- Link only: the review stays on the creator's own post. To play a clip here,
              get the creator's written permission and their video file first. -->
-        <a class="video-card review-link" href="https://www.lemon8-app.com/@mildmalaii/7213271662966489602?region=th" target="_blank" rel="noopener">
-          <span class="video-card__play" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </span>
-          <span class="video-card__text">
-            <strong>Creator review by Mildmalaii</strong>
-            <span>Thai · opens on Lemon8</span>
-          </span>
+        <a class="linkcard" href="https://www.lemon8-app.com/@mildmalaii/7213271662966489602?region=th" target="_blank" rel="noopener">
+          <span class="linkcard__thumb linkcard__thumb--mono" aria-hidden="true">M</span>
+          <span class="linkcard__text"><strong>Creator review by Mildmalaii</strong><span>Thai · opens on Lemon8</span></span>
+          <span class="linkcard__go" aria-hidden="true">↗</span>
         </a>
         <a class="link-arrow" href="https://inguskin.com/products/hydrating-gentle-cleanser-biome-balance" target="_blank" rel="noopener">Read reviews on inguskin.com</a>
       </div>
@@ -197,12 +200,13 @@
     <!-- ============ BRAND CHANNELS ============ -->
     <section id="connect" class="section section--tint" aria-labelledby="connect-title">
       <div class="wrap">
+        <p class="kicker">Skin Club</p>
         <h2 id="connect-title">Stay connected</h2>
         <!-- REPLACE: every href below with the brand's real accounts; delete rows you don't use -->
         <ul class="channels">
-          <li><a href="https://inguskin.com/products/hydrating-gentle-cleanser-biome-balance" target="_blank" rel="noopener"><span class="ch-ico ch-ico--web" aria-hidden="true">www</span>INGU product page</a></li>
-          <li><a href="https://liff.line.me/1657378776-KjypenMn?target_page=profile" target="_blank" rel="noopener"><span class="ch-ico ch-ico--line" aria-hidden="true">L</span>Join Skin Club on LINE</a></li>
-          <li><a href="https://inguskin.com/pages/skin-club" target="_blank" rel="noopener"><span class="ch-ico ch-ico--mem" aria-hidden="true">★</span>Skin Club benefits</a></li>
+          <li><a href="https://inguskin.com/products/hydrating-gentle-cleanser-biome-balance" target="_blank" rel="noopener"><span class="ch-ico ch-ico--web" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>INGU product page</a></li>
+          <li><a href="https://liff.line.me/1657378776-KjypenMn?target_page=profile" target="_blank" rel="noopener"><span class="ch-ico ch-ico--line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3 9 7s-4 8-9 9c0-1 .5-2-1-2-5-.5-8-3.500-8-7 0-4 4-7 9-7z"/></svg></span>Join Skin Club on LINE</a></li>
+          <li><a href="https://inguskin.com/pages/skin-club" target="_blank" rel="noopener"><span class="ch-ico ch-ico--mem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.600.7-4 3.900 1 5.4-5-2.700-5 2.700 1-5.400-4-3.900 5.600-.7z"/></svg></span>Skin Club benefits</a></li>
         </ul>
       </div>
     </section>
@@ -210,16 +214,13 @@
     <!-- ============ VIDEO ============ -->
     <section id="video" class="section" aria-labelledby="video-title">
       <div class="wrap">
+        <p class="kicker">Take a closer look</p>
         <h2 id="video-title">See the product</h2>
         <!-- REPLACE: link to a product video when the brand provides one -->
-        <a class="video-card" href="https://inguskin.com/products/hydrating-gentle-cleanser-biome-balance" target="_blank" rel="noopener">
-          <span class="video-card__play" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </span>
-          <span class="video-card__text">
-            <strong>View on inguskin.com</strong>
-            <span>Opens in a new tab</span>
-          </span>
+        <a class="linkcard" href="https://inguskin.com/products/hydrating-gentle-cleanser-biome-balance" target="_blank" rel="noopener">
+          <span class="linkcard__thumb"><img src="https://inguskin.com/cdn/shop/files/Screenshot2568-05-08at11.37.20.png?v=1782271984" width="550" height="526" alt="" loading="lazy"></span>
+          <span class="linkcard__text"><strong>View on inguskin.com</strong><span>Opens in a new tab</span></span>
+          <span class="linkcard__go" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
@@ -237,6 +238,8 @@
   <div class="sticky-cta" data-sticky>
     <a class="btn btn--primary btn--block" href="#offer">See in-store offer</a>
   </div>
+
+  <p class="toast" data-toast role="status"></p>
 
   <script src="assets/js/main.js" defer></script>
 </body>
